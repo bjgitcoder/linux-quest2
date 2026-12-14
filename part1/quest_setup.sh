@@ -419,21 +419,21 @@ EOF
     scoreboard 1 <<'EOF'
 ╔══════════════════════════════════╗
 ║  PenguinForge Mission Tracker    ║
-║  PART 1 · 100 points             ║
+║  PART 1 · 200 points             ║
 ╚══════════════════════════════════╝
 Update this file as you complete missions!
 
 Student Name: ____________________
 
-[ ] Mission 1 — Boot Camp Orientation        (10)
-[ ] Mission 2 — The Great File Hunt          (15)
-[ ] Mission 3 — Project Folder Setup         (15)
-[ ] Mission 4 — Disk Operations Lab          (10)
-[ ] Mission 5 — Editor Wars: vi / vim        (10)
-[ ] Mission 6 — Shell Sorcery                (15)
-[ ] BOSS 1   — The Night Shift               (25)
+[ ] Mission 1 — Boot Camp Orientation        (20)
+[ ] Mission 2 — The Great File Hunt          (30)
+[ ] Mission 3 — Project Folder Setup         (30)
+[ ] Mission 4 — Disk Operations Lab          (20)
+[ ] Mission 5 — Editor Wars: vi / vim        (20)
+[ ] Mission 6 — Shell Sorcery                (30)
+[ ] BOSS 1   — The Night Shift               (50)
 
-PART 1 SCORE: ___/100
+PART 1 SCORE: ___/200
 EOF
 }
 

@@ -12,7 +12,17 @@
 
 Work through the missions **in order, at your own pace**. There is no schedule and nothing is timed. Open a mission with `lesson 1`, `lesson 2`, and so on, do the tasks, run the checker, and move on when you are ready.
 
-Part 1 has 6 missions plus a final challenge, **Boss 1: The Night Shift**, worth **100 points** in all. Part 2 comes later and starts from a *known, identical* starting state no matter how Part 1 went.
+Part 1 has 6 missions plus a final challenge, **Boss 1: The Night Shift**, worth **200 points** in all. Part 2 comes later and starts from a *known, identical* starting state no matter how Part 1 went.
+
+### 🧭 How to work through a mission
+
+1. **Read it:** run `lesson 1`. The mission opens in a reader. Use the arrow keys or space bar to scroll.
+2. **Close it:** press **`q`** to return to the normal prompt. (You can't type commands while the reader is open.)
+3. **Do the tasks:** run the commands and make the changes the mission describes.
+4. **Re-read any time:** run `lesson 1` again. It always opens the same mission.
+5. **Check your work:** run `bash ~/tools/check.sh 1`. ✔ means done, ✘ means not yet. Fix the ✘ items and run it again as often as you like. It never costs points.
+
+> 💡 **Tip:** open a **second terminal** (a new window or tab) and keep the lesson open in one while you work in the other. Or run `lesson 1 | cat` to print the whole mission and keep it on screen.
 
 ### 🏁 Part 1 finish line
 You are done with Part 1 when:
@@ -57,14 +67,14 @@ It prints a short progress list and finishes with a ✅ box. It is safe to run a
 > 💡 The checker never changes anything and never costs points. **Run it as often as you like.** Think of it as a teammate who says "not yet" until you've got it.
 
 ### How points work
-Your whole Part 1 grade is **out of 100** and the checker works it out for you. It verifies what you built and the objective answers on your answer sheet, and the Boss 1 incident report is checked too. Run `bash ~/tools/check.sh part1` any time to see your score.
+Your whole Part 1 grade is **out of 200** and the checker works it out for you. It verifies what you built and the objective answers on your answer sheet, and the Boss 1 incident report is checked too. Run `bash ~/tools/check.sh part1` any time to see your score.
 
 ---
 
 ---
 
 # 🎯 MISSION 1 — Boot Camp: Orientation Day
-**Points: 10**
+**Points: 20**
 
 > *The HR manager wants a quick report on the Linux system you'll be managing.*
 
@@ -140,7 +150,7 @@ cd ~/tools && bash check.sh 1       # see your Mission 1 results
 ---
 
 # 🎯 MISSION 2 — The Great File Hunt
-**Points: 15**
+**Points: 30**
 
 > *The previous sysadmin hid important files everywhere. Find them using your filesystem navigation skills. There are 5 clues hidden across the system.*
 
@@ -281,7 +291,7 @@ tail -3 /opt/penguinforge/hr/employees.txt   # Last 3 lines
 ---
 
 # 🎯 MISSION 3 — Project Folder Setup
-**Points: 15**
+**Points: 30**
 
 > *Project Apollo is launching next month. You need to set up the proper directory structure, assign permissions, and clean up old files.*
 
@@ -411,7 +421,7 @@ locate "penguinforge" | head -20
 ---
 
 # 🎯 MISSION 4 — Disk Operations Lab
-**Points: 10**
+**Points: 20**
 
 > *Management wants a disk usage report and needs you to verify the filesystem health.*
 
@@ -514,7 +524,7 @@ cat /home/student/disk_report.txt
 ---
 
 # 🎯 MISSION 5 — Editor Wars: vi / vim
-**Points: 10**
+**Points: 20**
 
 > *Every server you will ever log into has `vi`. Sometimes it is the ONLY editor. The old admin's favourite line was "just vi it". Time to learn to survive — and then to enjoy it.*
 
@@ -694,7 +704,7 @@ echo $EDITOR
 ---
 
 # 🎯 MISSION 6 — Shell Sorcery
-**Points: 15**
+**Points: 30**
 
 > *The CEO wants to automate the daily startup report. Time to write your first shell scripts and master redirection.*
 
@@ -839,7 +849,7 @@ echo "Forbidden: $FORBIDDEN"
 ---
 
 # 🏆 BOSS 1 — The Night Shift
-**Part 1 Finale · Points: 25**
+**Part 1 Finale · Points: 50**
 
 > *It's 2 AM. The pager screams. The old admin's "cleanup scripts" went rogue before he quit, and PenguinForge is limping. Four things are broken. Take your time and work through it. Nobody is coming to help.*
 
@@ -850,7 +860,7 @@ echo "Forbidden: $FORBIDDEN"
   sudo bash boss1_start.sh
   ```
   (You only get one go. It prints the alert box and quietly breaks four things.)
-- This is **individual work**: you fix your own VM and write your own report.
+- You fix your own VM and write your own report.
 - Everything you learned is fair game: man pages, the command reference, your notes.
 - **All text edits happen in `vim`.** (Yes, really. That's Mission 5's payoff.)
 - Don't re-run `quest_setup.sh` — that would be cheating the incident.
@@ -926,20 +936,20 @@ bash check.sh boss1        # all four stages ✔
 
 | Mission | Points |
 |---|---|
-| 1 — Boot Camp | 10 |
-| 2 — The Great File Hunt | 15 |
-| 3 — Project Folder Setup | 15 |
-| 4 — Disk Operations Lab | 10 |
-| 5 — Editor Wars: vi/vim | 10 |
-| 6 — Shell Sorcery | 15 |
-| **Boss 1 — The Night Shift** | 25 |
-| **PART 1 TOTAL** | **100** |
+| 1 — Boot Camp | 20 |
+| 2 — The Great File Hunt | 30 |
+| 3 — Project Folder Setup | 30 |
+| 4 — Disk Operations Lab | 20 |
+| 5 — Editor Wars: vi/vim | 20 |
+| 6 — Shell Sorcery | 30 |
+| **Boss 1 — The Night Shift** | 50 |
+| **PART 1 TOTAL** | **200** |
 
 **Part 1 ranks**
-- 88–100: 🐧🏆 **Master Sysadmin (so far!)**
-- 72–87: 🐧🥈 **Senior Linux Technician**
-- 56–71: 🐧🥉 **Junior Sysadmin**
-- Below 56: 🐧 **Keep Practicing** (Part 2 will still start you from a clean slate)
+- 176–200: 🐧🏆 **Master Sysadmin (so far!)**
+- 144–175: 🐧🥈 **Senior Linux Technician**
+- 112–143: 🐧🥉 **Junior Sysadmin**
+- Below 112: 🐧 **Keep Practicing** (Part 2 will still start you from a clean slate)
 
 ---
 
