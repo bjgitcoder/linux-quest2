@@ -6,6 +6,7 @@
 # ============================================================
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PART="${1:-part1}"
+if [ "$PART" = part2 ]; then FIRST=7; else FIRST=1; fi
 case "$PART" in part1|part2) ;; *) echo "Usage: sudo bash start.sh [part1|part2]"; exit 1 ;; esac
 
 if [ "$EUID" -ne 0 ]; then
@@ -31,20 +32,23 @@ chmod +x "$T"/*.sh
 
 # 3. The 'lesson' command + a one-time welcome at first login
 install -m 755 "$HERE/lesson.sh" /usr/local/bin/lesson
-if ! grep -q "LINUX-QUEST-WELCOME" /home/student/.bashrc 2>/dev/null; then
-    cat >> /home/student/.bashrc <<'RC'
+# (re)write the welcome block so it is correct for whichever part was just started
+if grep -q "LINUX-QUEST-WELCOME" /home/student/.bashrc 2>/dev/null; then
+    awk '/# LINUX-QUEST-WELCOME/{skip=1} skip&&/^fi$/{skip=0; next} !skip' /home/student/.bashrc > /tmp/.bashrc.$$ && cat /tmp/.bashrc.$$ > /home/student/.bashrc; rm -f /tmp/.bashrc.$$
+fi
+cat >> /home/student/.bashrc <<'RC'
 
 # LINUX-QUEST-WELCOME (safe to delete)
 if [ -t 1 ] && [ ! -f "$HOME/.quest_welcomed_$QUEST_PART" ]; then
-    echo ""; echo "  🐧 Welcome, Sysadmin!  Type   lesson 1   to begin your first mission."
-    echo "     (Type  lesson  by itself to see every mission.)"; echo ""
+    echo ""; echo "  🐧 Welcome, Sysadmin!  Type   lesson   to see your missions, or   lesson FIRSTLESSON   to begin."; echo ""
 fi
 RC
-fi
+sed -i "s|FIRSTLESSON|$FIRST|g" /home/student/.bashrc
 sed -i "s|\$QUEST_PART|$PART|g" /home/student/.bashrc
 chown student:student /home/student/.bashrc
 
 # 4. Hand over to the student
+L1=$(printf '%-45s' "lesson $FIRST"); L2=$(printf '%-45s' "bash ~/tools/check.sh $FIRST")
 cat <<EOM
 
   ┌──────────────────────────────────────────────────────┐
@@ -53,10 +57,10 @@ cat <<EOM
   │   1. Log in as the student user:                     │
   │         su - student        (password: penguin2026)  │
   │   2. Start your first lesson:                        │
-  │         lesson 1                                     │
+  │         $L1│
   │                                                      │
   │   Tools live in  ~/tools   ·  check your work with   │
-  │         bash ~/tools/check.sh 1                      │
+  │         $L2│
   └──────────────────────────────────────────────────────┘
 
 EOM

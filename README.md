@@ -28,6 +28,28 @@ lesson 1              # your first mission
 
 That's it. Everything else is in the lessons.
 
+## Starting Part 2
+Part 2 is a separate lab. In your VM terminal:
+
+```bash
+cd linux-quest2        # the folder you cloned earlier (clone it again if you no longer have it)
+git pull               # get the Part 2 files
+sudo bash start.sh part2
+su - student           # password: penguin2026
+lesson 7               # Part 2 starts at Mission 7
+```
+You do **not** need to have finished Part 1. If your Part 1 work is on this VM and you submitted it, Part 2 keeps it. If not, Part 2 builds the correct starting point for you automatically. When you're done: `bash ~/tools/submit.sh part2` and upload the file it creates.
+
+
+## How to work through a mission
+1. `lesson 1` opens the mission in a reader (arrow keys / space bar to scroll).
+2. Press **`q`** to close it. You can't type commands while it is open.
+3. Do the tasks, running the commands the mission describes.
+4. Run `lesson 1` again any time to re-read it.
+5. Run `bash ~/tools/check.sh 1` to check your work. ✔ means done, ✘ means not yet. Fix and re-run as often as you like; it never costs points.
+
+**Tip:** keep the lesson open in one terminal window or tab and work in a second one. Or run `lesson 1 | cat` to print the whole mission.
+
 ## Handy commands
 | Command | What it does |
 |---|---|
@@ -38,6 +60,6 @@ That's it. Everything else is in the lessons.
 
 ## The course
 - **Part 1 — Foundations**: Missions 1–6 and Boss 1
-- **Part 2 — Operations & Defense**: released later; you'll run `sudo bash start.sh part2`
+- **Part 2 — Operations & Defense**: run `sudo bash start.sh part2` when your instructor says it's time. You do not have to finish Part 1 first. Part 2 builds the correct starting point for you.
 
 Questions? Ask your instructor.
